@@ -7,10 +7,6 @@ to 10 correct answers wins. Every finished match is saved and shown on the Histo
 
 **Demo video:** https://drive.google.com/file/d/12PdprE7sOFkqrSmzEbSHqCCHmMOFFbn2/view?usp=sharing
 
-## Screenshots
-
-_Add: Start screen, a match in progress, History, and the same game on a tablet / in landscape._
-
 ## How each requirement is met
 
 | Requirement | How | Where |
