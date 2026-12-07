@@ -5,7 +5,7 @@ Player 1 plays on the left half, Player 2 on the right. Both get the same 60 shu
 (+ − × ÷, whole numbers only, 4 choices each). A right answer fills your progress bar, and the first
 to 10 correct answers wins. Every finished match is saved and shown on the History screen.
 
-**Demo video:** [_add link here_](https://drive.google.com/file/d/12PdprE7sOFkqrSmzEbSHqCCHmMOFFbn2/view?usp=sharing)
+**Demo video:** https://drive.google.com/file/d/12PdprE7sOFkqrSmzEbSHqCCHmMOFFbn2/view?usp=sharing
 
 ## Screenshots
 
