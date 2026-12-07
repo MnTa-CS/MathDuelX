@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- The app's "ID card" for Android -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permission to use the internet (needed to download the button images) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Settings for the whole app: icons, name (from strings.xml), and look -->
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+
+        <!-- Start screen. "exported" lets the phone's launcher open it.
+             There is no orientation lock, so the screen can rotate. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <!-- Main entry point of the app -->
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- Show it as an icon in the app list -->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Game screen (opened from inside the app).
+             configChanges: when the device rotates, Android only re-measures the layout
+             and does NOT restart the screen, so the running match (scores, questions) is kept. -->
+        <activity
+            android:name=".GameActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+
+        <!-- History screen (opened from inside the app) -->
+        <activity
+            android:name=".HistoryActivity" />
+
+    </application>
+</manifest>

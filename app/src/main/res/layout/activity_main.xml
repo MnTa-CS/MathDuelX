@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- START SCREEN: title in the middle, two image buttons under it -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/title_margin"
+        android:text="Math Duel"
+        android:textSize="@dimen/title_text"
+        android:textStyle="bold" />
+
+    <!-- Start button (the picture is downloaded in MainActivity.kt) -->
+    <ImageView
+        android:id="@+id/startButton"
+        android:layout_width="@dimen/menu_button_w"
+        android:layout_height="@dimen/menu_button_h"
+        android:layout_marginBottom="12dp"
+        android:background="#1F3B34"
+        android:contentDescription="Start" />
+
+    <!-- History button (same settings, different id) -->
+    <ImageView
+        android:id="@+id/historyButton"
+        android:layout_width="@dimen/menu_button_w"
+        android:layout_height="@dimen/menu_button_h"
+        android:layout_marginBottom="12dp"
+        android:background="#1F3B34"
+        android:contentDescription="History" />
+
+</LinearLayout>

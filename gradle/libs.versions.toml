@@ -1,0 +1,22 @@
+# Version catalog: one place listing library versions so they are easy to update.
+
+[versions]                                                # BLOCK: version numbers
+agp = "9.3.3"                                             # Android Gradle Plugin version (the Android build tool)
+appcompat = "1.7.1"                                       # AppCompat library version
+lifecycleRuntimeKtx = "2.11.0"                            # Lifecycle (lifecycleScope) library version
+coil = "2.7.0"                                            # Coil image-loading library version
+junit = "4.13.2"                                          # JUnit testing library version
+
+[libraries]                                               # BLOCK: libraries, each = group + name + which version to use
+# Becomes libs.androidx.appcompat
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+# Becomes libs.androidx.lifecycle.runtime.ktx
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+# Becomes libs.coil
+coil = { group = "io.coil-kt", name = "coil", version.ref = "coil" }
+# Becomes libs.junit
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]                                                 # BLOCK: Gradle plugins
+# Becomes libs.plugins.android.application
+android-application = { id = "com.android.application", version.ref = "agp" }

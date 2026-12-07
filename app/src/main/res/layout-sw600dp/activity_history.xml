@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- TABLET VERSION of the history screen.
+     Android uses this file automatically when the screen is 600dp wide or more.
+     The list is a centered column (640dp wide) so it does not stretch across a big screen. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/screen_padding">
+
+    <TextView
+        android:id="@+id/historyText"
+        android:layout_width="640dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:lineSpacingExtra="14dp"
+        android:textSize="@dimen/history_text" />
+
+</ScrollView>

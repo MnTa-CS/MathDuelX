@@ -1,0 +1,6 @@
+<resources>
+
+    <!-- App name, used in AndroidManifest.xml as @string/app_name -->
+    <string name="app_name">Math Duel</string>
+
+</resources>
