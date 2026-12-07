@@ -1,5 +1,6 @@
 package com.example.mathduel
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ProgressBar
@@ -27,6 +28,10 @@ class GameActivity : AppCompatActivity() {
     // When the game started (in milliseconds), used to time the match
     private val startTime = System.currentTimeMillis()
 
+    // Remembered so the screen can be redrawn after a rotation
+    private var gameOver = false
+    private var resultMessage = ""
+
     // ---------- VIEW (widgets from activity_game.xml) ----------
     // "lateinit" = we fill these in onCreate() before using them
 
@@ -45,8 +50,22 @@ class GameActivity : AppCompatActivity() {
     // Runs when the screen is created
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        showLayout()
+    }
 
-        // Show the layout file activity_game.xml
+    // Runs when the device is rotated. Because of android:configChanges the screen is NOT
+    // recreated, so we load the layout again ourselves: Android then picks
+    // layout-land/ or layout/ (and values-land/ or values/) for the new orientation.
+    // The players, questions and start time are fields of this class, so the match is kept.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        showLayout()
+    }
+
+    // Loads the layout file, connects the widgets, and draws the current game state
+    private fun showLayout() {
+
+        // Show the layout file activity_game.xml (the landscape version when sideways)
         setContentView(R.layout.activity_game)
 
         // Connect each variable to its widget in the XML by id
@@ -75,8 +94,18 @@ class GameActivity : AppCompatActivity() {
         setClickListeners(p1Buttons, player1)
         setClickListeners(p2Buttons, player2)
 
-        // Show the first question for both players
+        // Show the current question for both players
         showQuestions()
+
+        // After a rotation the new widgets start empty, so restore the saved state
+        bar1.progress = player1.score * 10
+        bar2.progress = player2.score * 10
+        resultText.text = resultMessage
+        if (gameOver) {
+            for (button in p1Buttons + p2Buttons) {
+                button.isEnabled = false
+            }
+        }
     }
 
     // Tells every button in the list to send its number to the given player when tapped
@@ -150,7 +179,9 @@ class GameActivity : AppCompatActivity() {
         val score = "${player1.score} - ${player2.score}"
 
         // Example: "Player 1 wins! 10 - 7, 23.4 s"
-        resultText.text = "$name wins! $score, ${"%.1f".format(timeMs / 1000.0)} s"
+        resultMessage = "$name wins! $score, ${"%.1f".format(timeMs / 1000.0)} s"
+        resultText.text = resultMessage
+        gameOver = true
 
         // Disable all 8 buttons so nobody can keep playing
         for (button in p1Buttons + p2Buttons) {
