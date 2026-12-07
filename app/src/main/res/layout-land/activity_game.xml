@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- GAME SCREEN, LANDSCAPE (phone or tablet turned sideways).
+     Android picks this file instead of layout/activity_game.xml when the screen is wider than tall.
+     A sideways screen is short, so each player's progress bar moves INTO that player's half
+     and the winner text sits in a thin strip on top. Same ids as the portrait file, so
+     GameActivity.kt works with both layouts without any change.
+     The ScrollView is a safety net: on a very small screen the user can still scroll to every button. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <!-- Winner text (empty until someone wins) -->
+        <TextView
+            android:id="@+id/resultText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="@dimen/result_text"
+            android:textStyle="bold" />
+
+        <!-- Row with both players' areas (height 0dp + weight 1 = use all the leftover space) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <!-- PLAYER 1 area (left half): heading, progress bar, question, 4 buttons -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PLAYER 1"
+                    android:textSize="@dimen/label_text"
+                    android:textStyle="bold" />
+
+                <!-- Progress bar (max 100, so each point = 10 steps) -->
+                <ProgressBar
+                    android:id="@+id/bar1"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/bar_height"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/p1Question"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/question_margin"
+                    android:layout_marginBottom="@dimen/question_margin"
+                    android:textSize="@dimen/question_text" />
+
+                <!-- Top row of answer buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:id="@+id/p1Choice1"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+
+                    <Button
+                        android:id="@+id/p1Choice2"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+                </LinearLayout>
+
+                <!-- Bottom row of answer buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:id="@+id/p1Choice3"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+
+                    <Button
+                        android:id="@+id/p1Choice4"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Thin grey line between the two players -->
+            <View
+                android:layout_width="2dp"
+                android:layout_height="match_parent"
+                android:background="#888888" />
+
+            <!-- PLAYER 2 area (right half, same as Player 1 but with p2 ids) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PLAYER 2"
+                    android:textSize="@dimen/label_text"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/bar2"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/bar_height"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/p2Question"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/question_margin"
+                    android:layout_marginBottom="@dimen/question_margin"
+                    android:textSize="@dimen/question_text" />
+
+                <!-- Top row of answer buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:id="@+id/p2Choice1"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+
+                    <Button
+                        android:id="@+id/p2Choice2"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+                </LinearLayout>
+
+                <!-- Bottom row of answer buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:id="@+id/p2Choice3"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+
+                    <Button
+                        android:id="@+id/p2Choice4"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/choice_height"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/choice_text" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
