@@ -9,12 +9,12 @@
     <dimen name="menu_button_w">200dp</dimen>
     <dimen name="menu_button_h">50dp</dimen>
     <dimen name="label_text">12sp</dimen>
-    <dimen name="bar_height">16dp</dimen>
-    <dimen name="result_text">16sp</dimen>
-    <dimen name="question_text">22sp</dimen>
-    <dimen name="question_margin">6dp</dimen>
-    <dimen name="choice_height">52dp</dimen>
-    <dimen name="choice_text">18sp</dimen>
+    <dimen name="bar_height">14dp</dimen>
+    <dimen name="result_text">14sp</dimen>
+    <dimen name="question_text">20sp</dimen>
+    <dimen name="question_margin">2dp</dimen>
+    <dimen name="choice_height">46dp</dimen>
+    <dimen name="choice_text">16sp</dimen>
     <dimen name="history_text">16sp</dimen>
 
 </resources>
