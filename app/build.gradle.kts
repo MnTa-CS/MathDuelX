@@ -22,7 +22,7 @@ android {
         minSdk = 24
 
         // Android version the app is designed for
-        targetSdk = 37
+        targetSdk = 34
 
         // Version number for Android (versionCode) and for people (versionName)
         versionCode = 1
