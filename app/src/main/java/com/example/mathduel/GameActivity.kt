@@ -102,9 +102,7 @@ class GameActivity : AppCompatActivity() {
         bar2.progress = player2.score * 10
         resultText.text = resultMessage
         if (gameOver) {
-            for (button in p1Buttons + p2Buttons) {
-                button.isEnabled = false
-            }
+            lockButtons()
         }
     }
 
@@ -167,7 +165,14 @@ class GameActivity : AppCompatActivity() {
             buttons[i].text = question.choices[i].toString()
         }
     }
-
+    
+    // Disables all 8 answer buttons (used when the match is over)
+    private fun lockButtons() {
+        for (button in p1Buttons + p2Buttons) {
+            button.isEnabled = false
+        }
+    }
+    
     // Shows the winner, locks the buttons, and saves the match to SQLite
     private fun endGame(winner: Player) {
 
@@ -184,9 +189,7 @@ class GameActivity : AppCompatActivity() {
         gameOver = true
 
         // Disable all 8 buttons so nobody can keep playing
-        for (button in p1Buttons + p2Buttons) {
-            button.isEnabled = false
-        }
+        lockButtons()
 
         // DATABASE: save this match as a new row
         MatchHistoryDb(this).addMatch(name, score, timeMs)
